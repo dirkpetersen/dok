@@ -193,6 +193,8 @@ export ANTHROPIC_DEFAULT_SONNET_MODEL="claude-sonnet-5-5"
 5. `CLAUDE_CODE_USE_FOUNDRY=1`
 6. AWS Bedrock profile in `~/.aws/config`
 
+Management subcommands go straight to Claude Code, with no backend needed: `claude mcp`, `claude plugin`, `claude doctor`, `claude agents` and the other built-in subcommands. Only `claude update` and `claude default` are handled by the wrapper.
+
 The `--aws`, `--az`, and `--claudeai` flags are *forcing overrides*: they take priority over native login and over each other (only one may be used per run). Use them to pick a specific backend per run — for example to switch between a personal claude.ai account and a work Azure/AWS account:
 
 - `claude --aws` — force AWS Bedrock even when logged in or when Foundry is configured.

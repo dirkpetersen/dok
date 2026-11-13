@@ -4,7 +4,7 @@
 # Provides easy model switching and proper permission handling
 
 SCRIPT_NAME="claude-wrapper.sh"
-WRAPPER_VERSION="1.51"
+WRAPPER_VERSION="1.52"
 INSTALL_DIR="$HOME/bin"
 WRAPPER_PATH="$INSTALL_DIR/$SCRIPT_NAME"
 SYMLINK_PATH="$INSTALL_DIR/claude"
@@ -504,6 +504,15 @@ case "$1" in
     exec env -u ANTHROPIC_API_KEY -u ANTHROPIC_BASE_URL \
       CLAUDE_CODE_USE_FOUNDRY=0 CLAUDE_CODE_USE_BEDROCK=0 \
       "$REAL_CLAUDE" "${_auth_args[@]}"
+    ;;
+esac
+
+# Management subcommands (claude mcp, claude plugin, ...) need no backend, so
+# they go straight to Claude Code. "update", "upgrade" and "default" stay with
+# the wrapper.
+case "$1" in
+  mcp|plugin|plugins|agents|attach|auto-mode|doctor|gateway|import|install|logs|purge|respawn|rm|stop|kill|ultrareview)
+    exec "$REAL_CLAUDE" "$@"
     ;;
 esac
 
