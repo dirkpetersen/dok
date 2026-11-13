@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
     
     
       
@@ -3497,13 +3497,22 @@
 <span class="normal">1202</span>
 <span class="normal">1203</span>
 <span class="normal">1204</span>
-<span class="normal">1205</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="normal">1205</span>
+<span class="normal">1206</span>
+<span class="normal">1207</span>
+<span class="normal">1208</span>
+<span class="normal">1209</span>
+<span class="normal">1210</span>
+<span class="normal">1211</span>
+<span class="normal">1212</span>
+<span class="normal">1213</span>
+<span class="normal">1214</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
 <span class="c1"># claude-wrapper.sh</span>
 <span class="c1"># Wrapper script for Claude Code with AWS Bedrock integration</span>
 <span class="c1"># Provides easy model switching and proper permission handling</span>
 
 <span class="nv">SCRIPT_NAME</span><span class="o">=</span><span class="s2">"claude-wrapper.sh"</span>
-<span class="nv">WRAPPER_VERSION</span><span class="o">=</span><span class="s2">"1.51"</span>
+<span class="nv">WRAPPER_VERSION</span><span class="o">=</span><span class="s2">"1.52"</span>
 <span class="nv">INSTALL_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/bin"</span>
 <span class="nv">WRAPPER_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$INSTALL_DIR</span><span class="s2">/</span><span class="nv">$SCRIPT_NAME</span><span class="s2">"</span>
 <span class="nv">SYMLINK_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$INSTALL_DIR</span><span class="s2">/claude"</span>
@@ -4003,6 +4012,15 @@ _migrate_to_wrapper_env
 <span class="w">    </span><span class="nb">exec</span><span class="w"> </span>env<span class="w"> </span>-u<span class="w"> </span>ANTHROPIC_API_KEY<span class="w"> </span>-u<span class="w"> </span>ANTHROPIC_BASE_URL<span class="w"> </span><span class="se">\</span>
 <span class="w">      </span><span class="nv">CLAUDE_CODE_USE_FOUNDRY</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">CLAUDE_CODE_USE_BEDROCK</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="se">\</span>
 <span class="w">      </span><span class="s2">"</span><span class="nv">$REAL_CLAUDE</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">_auth_args</span><span class="p">[@]</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="p">;;</span>
+<span class="k">esac</span>
+
+<span class="c1"># Management subcommands (claude mcp, claude plugin, ...) need no backend, so</span>
+<span class="c1"># they go straight to Claude Code. "update", "upgrade" and "default" stay with</span>
+<span class="c1"># the wrapper.</span>
+<span class="k">case</span><span class="w"> </span><span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="w"> </span><span class="k">in</span>
+<span class="w">  </span>mcp<span class="p">|</span>plugin<span class="p">|</span>plugins<span class="p">|</span>agents<span class="p">|</span>attach<span class="p">|</span>auto-mode<span class="p">|</span>doctor<span class="p">|</span>gateway<span class="p">|</span>import<span class="p">|</span>install<span class="p">|</span>logs<span class="p">|</span>purge<span class="p">|</span>respawn<span class="p">|</span>rm<span class="p">|</span>stop<span class="p">|</span>kill<span class="p">|</span>ultrareview<span class="o">)</span>
+<span class="w">    </span><span class="nb">exec</span><span class="w"> </span><span class="s2">"</span><span class="nv">$REAL_CLAUDE</span><span class="s2">"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
 <span class="w">    </span><span class="p">;;</span>
 <span class="k">esac</span>
 
@@ -4841,6 +4859,7 @@ Save these settings to ~/.azure/clauderc for future sessions? (Y/n):
 <li><code>CLAUDE_CODE_USE_FOUNDRY=1</code></li>
 <li>AWS Bedrock profile in <code>~/.aws/config</code></li>
 </ol>
+<p>Management subcommands go straight to Claude Code, with no backend needed: <code>claude mcp</code>, <code>claude plugin</code>, <code>claude doctor</code>, <code>claude agents</code> and the other built-in subcommands. Only <code>claude update</code> and <code>claude default</code> are handled by the wrapper.</p>
 <p>The <code>--aws</code>, <code>--az</code>, and <code>--claudeai</code> flags are <em>forcing overrides</em>: they take priority over native login and over each other (only one may be used per run). Use them to pick a specific backend per run — for example to switch between a personal claude.ai account and a work Azure/AWS account:</p>
 <ul>
 <li><code>claude --aws</code> — force AWS Bedrock even when logged in or when Foundry is configured.</li>
@@ -5720,7 +5739,7 @@ npm<span class="w"> </span>--version
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>
