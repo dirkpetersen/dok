@@ -1342,6 +1342,14 @@ EOF
     echo -e "${GREEN}✓${NC} Added desert color scheme to ~/.vimrc"
   fi
 
+  # Keep the mouse for terminal copy and paste; an existing mouse setting wins
+  if ! grep -qE '^[[:space:]]*set mouse' "$vimrc"; then
+    printf '\n" Disable the mouse visual mode\nset mouse=\n' >> "$vimrc"
+    log_change "ADDED_TO_FILE" "$vimrc|\" Disable the mouse visual mode"
+    log_change "ADDED_TO_FILE" "$vimrc|set mouse="
+    echo -e "${GREEN}✓${NC} Disabled mouse visual mode in ~/.vimrc"
+  fi
+
   # Always install/update vim wrapper script
   mkdir -p "$HOME/.local/bin"
 
