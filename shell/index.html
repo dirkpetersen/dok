@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.1">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -3541,7 +3541,15 @@
 <span class="normal">1772</span>
 <span class="normal">1773</span>
 <span class="normal">1774</span>
-<span class="normal">1775</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
+<span class="normal">1775</span>
+<span class="normal">1776</span>
+<span class="normal">1777</span>
+<span class="normal">1778</span>
+<span class="normal">1779</span>
+<span class="normal">1780</span>
+<span class="normal">1781</span>
+<span class="normal">1782</span>
+<span class="normal">1783</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="ch">#!/bin/bash</span>
 <span class="c1"># shell-setup.sh</span>
 <span class="c1"># Comprehensive shell and SSH setup script for development environments</span>
 <span class="c1"># Works on both Linux and macOS</span>
@@ -4883,6 +4891,14 @@ setup_vim_config<span class="o">()</span><span class="w"> </span><span class="o"
 <span class="w">    </span>log_change<span class="w"> </span><span class="s2">"ADDED_TO_FILE"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vimrc</span><span class="s2">|\" Use desert color scheme"</span>
 <span class="w">    </span>log_change<span class="w"> </span><span class="s2">"ADDED_TO_FILE"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vimrc</span><span class="s2">|colorscheme desert"</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">GREEN</span><span class="si">}</span><span class="s2">✓</span><span class="si">${</span><span class="nv">NC</span><span class="si">}</span><span class="s2"> Added desert color scheme to ~/.vimrc"</span>
+<span class="w">  </span><span class="k">fi</span>
+
+<span class="w">  </span><span class="c1"># Keep the mouse for terminal copy and paste; an existing mouse setting wins</span>
+<span class="w">  </span><span class="k">if</span><span class="w"> </span>!<span class="w"> </span>grep<span class="w"> </span>-qE<span class="w"> </span><span class="s1">'^[[:space:]]*set mouse'</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vimrc</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
+<span class="w">    </span><span class="nb">printf</span><span class="w"> </span><span class="s1">'\n" Disable the mouse visual mode\nset mouse=\n'</span><span class="w"> </span>&gt;&gt;<span class="w"> </span><span class="s2">"</span><span class="nv">$vimrc</span><span class="s2">"</span>
+<span class="w">    </span>log_change<span class="w"> </span><span class="s2">"ADDED_TO_FILE"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vimrc</span><span class="s2">|\" Disable the mouse visual mode"</span>
+<span class="w">    </span>log_change<span class="w"> </span><span class="s2">"ADDED_TO_FILE"</span><span class="w"> </span><span class="s2">"</span><span class="nv">$vimrc</span><span class="s2">|set mouse="</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span>-e<span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">GREEN</span><span class="si">}</span><span class="s2">✓</span><span class="si">${</span><span class="nv">NC</span><span class="si">}</span><span class="s2"> Disabled mouse visual mode in ~/.vimrc"</span>
 <span class="w">  </span><span class="k">fi</span>
 
 <span class="w">  </span><span class="c1"># Always install/update vim wrapper script</span>
