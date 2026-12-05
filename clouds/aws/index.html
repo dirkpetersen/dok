@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -11,6 +13,8 @@
         <link rel="canonical" href="https://dirkpetersen.github.io/dok/clouds/aws/">
       
       
+      
+      
         <link rel="prev" href="../">
       
       
@@ -21,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="zensical-0.1.5">
     
     
       
@@ -29,10 +33,16 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      <link rel="stylesheet" href="../../assets/stylesheets/classic/main.0006804e.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/classic/palette.813d4b3f.min.css">
+      
       
       
 
@@ -46,14 +56,14 @@
         
         
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,500,500i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
         <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
       
     
     
       <link rel="stylesheet" href="../../stylesheets/osu-colors.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -74,14 +84,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#amazon-web-services-aws" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -94,7 +101,7 @@
 
 <header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="../.." title="Dirk Petersen&#39;s Documentation" class="md-header__button md-logo" aria-label="Dirk Petersen's Documentation" data-md-component="logo">
+    <a href="../.." title="Dirk Petersen&#x27;s Documentation" class="md-header__button md-logo" aria-label="Dirk Petersen's Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -103,6 +110,7 @@
     <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -157,61 +165,28 @@
         <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
-        <div class="md-search" data-md-component="search" role="dialog">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search">
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
-        
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
-      </label>
-      <nav class="md-search__options" aria-label="Search">
-        
-          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
-            
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
-          </a>
-        
-        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
-          
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      </nav>
-      
-        <div class="md-search__suggest" data-md-component="search-suggest"></div>
-      
-    </form>
-    <div class="md-search__output">
-      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
-        <div class="md-search-result" data-md-component="search-result">
-          <div class="md-search-result__meta">
-            Initializing search
-          </div>
-          <ol class="md-search-result__list" role="presentation"></ol>
-        </div>
-      </div>
-    </div>
-  </div>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
 </div>
       
     
-    
-      <div class="md-header__source">
+    <div class="md-header__source">
+      
         <a href="https://github.com/dirkpetersen/dok" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     dirkpetersen/dok
   </div>
 </a>
-      </div>
-    
+      
+    </div>
   </nav>
   
     
@@ -226,11 +201,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../.." class="md-tabs__link">
           
-  
   
   Shell
 
@@ -246,11 +223,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../code-pasting/" class="md-tabs__link">
           
-  
   
   Code Pasting
 
@@ -269,9 +248,6 @@
       <a href="../../nvidia/" class="md-tabs__link">
         
   
-  
-    
-  
   Nvidia
 
       </a>
@@ -287,11 +263,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item md-tabs__item--active">
         <a href="../" class="md-tabs__link">
           
-  
   
   Clouds
 
@@ -307,11 +285,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../tutorials/" class="md-tabs__link">
           
-  
   
   Tutorials
 
@@ -327,11 +307,13 @@
   
   
     
+      
+    
+    
     
       <li class="md-tabs__item">
         <a href="../../software/" class="md-tabs__link">
           
-  
   
   Software
 
@@ -369,7 +351,7 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="../.." title="Dirk Petersen&#39;s Documentation" class="md-nav__button md-logo" aria-label="Dirk Petersen's Documentation" data-md-component="logo">
+    <a href="../.." title="Dirk Petersen&#x27;s Documentation" class="md-nav__button md-logo" aria-label="Dirk Petersen's Documentation" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -382,7 +364,7 @@
       <a href="https://github.com/dirkpetersen/dok" title="Go to repository" class="md-source" data-md-component="source">
   <div class="md-source__icon md-icon">
     
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
     dirkpetersen/dok
@@ -422,8 +404,7 @@
   <span class="md-ellipsis">
     
   
-    Shell
-  
+  Shell
 
     
   </span>
@@ -433,19 +414,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_1">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Shell
-  
+  Shell
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -458,7 +439,6 @@
   <span class="md-ellipsis">
     
   
-    
   
 
     
@@ -470,10 +450,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -486,8 +466,7 @@
   <span class="md-ellipsis">
     
   
-    Overview
-  
+  Overview
 
     
   </span>
@@ -498,10 +477,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -514,8 +493,7 @@
   <span class="md-ellipsis">
     
   
-    Basic
-  
+  Basic
 
     
   </span>
@@ -526,10 +504,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -542,8 +520,7 @@
   <span class="md-ellipsis">
     
   
-    SSH
-  
+  SSH
 
     
   </span>
@@ -554,10 +531,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -570,8 +547,7 @@
   <span class="md-ellipsis">
     
   
-    Git
-  
+  Git
 
     
   </span>
@@ -582,10 +558,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -598,8 +574,7 @@
   <span class="md-ellipsis">
     
   
-    WSL
-  
+  WSL
 
     
   </span>
@@ -610,10 +585,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -649,8 +625,7 @@
   <span class="md-ellipsis">
     
   
-    Code Pasting
-  
+  Code Pasting
 
     
   </span>
@@ -660,19 +635,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Code Pasting
-  
+  Code Pasting
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -685,7 +660,6 @@
   <span class="md-ellipsis">
     
   
-    
   
 
     
@@ -697,10 +671,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -713,8 +687,7 @@
   <span class="md-ellipsis">
     
   
-    Markdown
-  
+  Markdown
 
     
   </span>
@@ -725,10 +698,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -741,8 +714,7 @@
   <span class="md-ellipsis">
     
   
-    GitHub
-  
+  GitHub
 
     
   </span>
@@ -753,10 +725,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -769,8 +741,7 @@
   <span class="md-ellipsis">
     
   
-    Claude Code
-  
+  Claude Code
 
     
   </span>
@@ -781,10 +752,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -797,8 +768,7 @@
   <span class="md-ellipsis">
     
   
-    Tips for Claude Code
-  
+  Tips for Claude Code
 
     
   </span>
@@ -809,10 +779,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -825,8 +795,7 @@
   <span class="md-ellipsis">
     
   
-    Python (optional)
-  
+  Python (optional)
 
     
   </span>
@@ -837,10 +806,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -860,8 +830,7 @@
   <span class="md-ellipsis">
     
   
-    Nvidia
-  
+  Nvidia
 
     
   </span>
@@ -908,8 +877,7 @@
   <span class="md-ellipsis">
     
   
-    Clouds
-  
+  Clouds
 
     
   </span>
@@ -919,19 +887,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Clouds
-  
+  Clouds
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -944,7 +912,6 @@
   <span class="md-ellipsis">
     
   
-    
   
 
     
@@ -956,10 +923,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -968,7 +935,9 @@
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+        <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
       
       
         
@@ -981,8 +950,7 @@
   <span class="md-ellipsis">
     
   
-    AWS
-  
+  AWS
 
     
   </span>
@@ -992,15 +960,14 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="./" class="md-nav__link md-nav__link--active">
+      <a href="././" class="md-nav__link md-nav__link--active">
         
   
   
   <span class="md-ellipsis">
     
   
-    AWS
-  
+  AWS
 
     
   </span>
@@ -1011,7 +978,8 @@
       
         
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1020,16 +988,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Overview
-      
+      </span>
     </span>
   </a>
   
@@ -1038,9 +1006,9 @@
         <li class="md-nav__item">
   <a href="#quick-start-create-a-bedrock-user-via-cloudshell" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Quick Start: Create a Bedrock User via CloudShell
-      
+      </span>
     </span>
   </a>
   
@@ -1050,9 +1018,9 @@
           <li class="md-nav__item">
   <a href="#steps" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Steps
-      
+      </span>
     </span>
   </a>
   
@@ -1061,9 +1029,9 @@
           <li class="md-nav__item">
   <a href="#what-the-script-does" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         What the script does
-      
+      </span>
     </span>
   </a>
   
@@ -1072,9 +1040,9 @@
           <li class="md-nav__item">
   <a href="#output-example" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Output example
-      
+      </span>
     </span>
   </a>
   
@@ -1088,9 +1056,9 @@
         <li class="md-nav__item">
   <a href="#installing-aws-cli-v2" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Installing AWS CLI v2
-      
+      </span>
     </span>
   </a>
   
@@ -1100,9 +1068,9 @@
           <li class="md-nav__item">
   <a href="#linuxwsl-installation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Linux/WSL Installation
-      
+      </span>
     </span>
   </a>
   
@@ -1111,9 +1079,9 @@
           <li class="md-nav__item">
   <a href="#macos-installation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         macOS Installation
-      
+      </span>
     </span>
   </a>
   
@@ -1127,9 +1095,9 @@
         <li class="md-nav__item">
   <a href="#aws-credential-setup" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         AWS Credential Setup
-      
+      </span>
     </span>
   </a>
   
@@ -1139,9 +1107,9 @@
           <li class="md-nav__item">
   <a href="#understanding-credential-files" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Understanding Credential Files
-      
+      </span>
     </span>
   </a>
   
@@ -1150,9 +1118,9 @@
           <li class="md-nav__item">
   <a href="#creating-aws-credentials-via-cli" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Creating AWS Credentials via CLI
-      
+      </span>
     </span>
   </a>
   
@@ -1166,9 +1134,9 @@
         <li class="md-nav__item">
   <a href="#security-first-credential-management" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Security-First Credential Management
-      
+      </span>
     </span>
   </a>
   
@@ -1178,9 +1146,9 @@
           <li class="md-nav__item">
   <a href="#critical-security-principle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Critical Security Principle
-      
+      </span>
     </span>
   </a>
   
@@ -1189,9 +1157,9 @@
           <li class="md-nav__item">
   <a href="#setting-up-service-specific-profiles" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Setting Up Service-Specific Profiles
-      
+      </span>
     </span>
   </a>
   
@@ -1200,9 +1168,9 @@
           <li class="md-nav__item">
   <a href="#complete-profile-configuration-example" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Complete Profile Configuration Example
-      
+      </span>
     </span>
   </a>
   
@@ -1211,9 +1179,9 @@
           <li class="md-nav__item">
   <a href="#iam-policy-examples" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         IAM Policy Examples
-      
+      </span>
     </span>
   </a>
   
@@ -1227,9 +1195,9 @@
         <li class="md-nav__item">
   <a href="#using-profiles-with-aws-cli" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Using Profiles with AWS CLI
-      
+      </span>
     </span>
   </a>
   
@@ -1239,9 +1207,9 @@
           <li class="md-nav__item">
   <a href="#override-default-profile" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Override Default Profile
-      
+      </span>
     </span>
   </a>
   
@@ -1250,9 +1218,9 @@
           <li class="md-nav__item">
   <a href="#set-default-profile-for-session" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Set Default Profile for Session
-      
+      </span>
     </span>
   </a>
   
@@ -1261,9 +1229,9 @@
           <li class="md-nav__item">
   <a href="#using-profiles-with-aws-sdks" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Using Profiles with AWS SDKs
-      
+      </span>
     </span>
   </a>
   
@@ -1277,9 +1245,9 @@
         <li class="md-nav__item">
   <a href="#credentials-file-security" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Credentials File Security
-      
+      </span>
     </span>
   </a>
   
@@ -1288,9 +1256,9 @@
         <li class="md-nav__item">
   <a href="#best-practices" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Best Practices
-      
+      </span>
     </span>
   </a>
   
@@ -1300,9 +1268,9 @@
           <li class="md-nav__item">
   <a href="#profile-isolation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Profile Isolation
-      
+      </span>
     </span>
   </a>
   
@@ -1311,9 +1279,9 @@
           <li class="md-nav__item">
   <a href="#credential-rotation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Credential Rotation
-      
+      </span>
     </span>
   </a>
   
@@ -1322,9 +1290,9 @@
           <li class="md-nav__item">
   <a href="#least-privilege" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Least Privilege
-      
+      </span>
     </span>
   </a>
   
@@ -1333,9 +1301,9 @@
           <li class="md-nav__item">
   <a href="#monitoring" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Monitoring
-      
+      </span>
     </span>
   </a>
   
@@ -1344,9 +1312,9 @@
           <li class="md-nav__item">
   <a href="#temporary-credentials" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Temporary Credentials
-      
+      </span>
     </span>
   </a>
   
@@ -1364,10 +1332,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1380,8 +1348,7 @@
   <span class="md-ellipsis">
     
   
-    Azure
-  
+  Azure
 
     
   </span>
@@ -1392,10 +1359,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1408,8 +1375,7 @@
   <span class="md-ellipsis">
     
   
-    Google Cloud
-  
+  Google Cloud
 
     
   </span>
@@ -1420,10 +1386,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1459,8 +1426,7 @@
   <span class="md-ellipsis">
     
   
-    Tutorials
-  
+  Tutorials
 
     
   </span>
@@ -1470,19 +1436,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Tutorials
-  
+  Tutorials
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1495,7 +1461,6 @@
   <span class="md-ellipsis">
     
   
-    
   
 
     
@@ -1507,10 +1472,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1523,8 +1488,7 @@
   <span class="md-ellipsis">
     
   
-    Claude Code Tutorial
-  
+  Claude Code Tutorial
 
     
   </span>
@@ -1535,10 +1499,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1551,8 +1515,7 @@
   <span class="md-ellipsis">
     
   
-    MkDocs Material Setup
-  
+  Zensical Site Setup
 
     
   </span>
@@ -1563,10 +1526,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1602,8 +1566,7 @@
   <span class="md-ellipsis">
     
   
-    Software
-  
+  Software
 
     
   </span>
@@ -1613,19 +1576,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
-    Software
-  
+  Software
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1638,7 +1601,6 @@
   <span class="md-ellipsis">
     
   
-    
   
 
     
@@ -1650,10 +1612,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1666,8 +1628,7 @@
   <span class="md-ellipsis">
     
   
-    RStudio
-  
+  RStudio
 
     
   </span>
@@ -1678,10 +1639,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1697,10 +1659,12 @@
               
               <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
                 <div class="md-sidebar__scrollwrap">
+                  
                   <div class="md-sidebar__inner">
                     
 
-<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
   
   
   
@@ -1709,16 +1673,16 @@
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      On this page
     </label>
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
   <a href="#overview" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Overview
-      
+      </span>
     </span>
   </a>
   
@@ -1727,9 +1691,9 @@
         <li class="md-nav__item">
   <a href="#quick-start-create-a-bedrock-user-via-cloudshell" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Quick Start: Create a Bedrock User via CloudShell
-      
+      </span>
     </span>
   </a>
   
@@ -1739,9 +1703,9 @@
           <li class="md-nav__item">
   <a href="#steps" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Steps
-      
+      </span>
     </span>
   </a>
   
@@ -1750,9 +1714,9 @@
           <li class="md-nav__item">
   <a href="#what-the-script-does" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         What the script does
-      
+      </span>
     </span>
   </a>
   
@@ -1761,9 +1725,9 @@
           <li class="md-nav__item">
   <a href="#output-example" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Output example
-      
+      </span>
     </span>
   </a>
   
@@ -1777,9 +1741,9 @@
         <li class="md-nav__item">
   <a href="#installing-aws-cli-v2" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Installing AWS CLI v2
-      
+      </span>
     </span>
   </a>
   
@@ -1789,9 +1753,9 @@
           <li class="md-nav__item">
   <a href="#linuxwsl-installation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Linux/WSL Installation
-      
+      </span>
     </span>
   </a>
   
@@ -1800,9 +1764,9 @@
           <li class="md-nav__item">
   <a href="#macos-installation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         macOS Installation
-      
+      </span>
     </span>
   </a>
   
@@ -1816,9 +1780,9 @@
         <li class="md-nav__item">
   <a href="#aws-credential-setup" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         AWS Credential Setup
-      
+      </span>
     </span>
   </a>
   
@@ -1828,9 +1792,9 @@
           <li class="md-nav__item">
   <a href="#understanding-credential-files" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Understanding Credential Files
-      
+      </span>
     </span>
   </a>
   
@@ -1839,9 +1803,9 @@
           <li class="md-nav__item">
   <a href="#creating-aws-credentials-via-cli" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Creating AWS Credentials via CLI
-      
+      </span>
     </span>
   </a>
   
@@ -1855,9 +1819,9 @@
         <li class="md-nav__item">
   <a href="#security-first-credential-management" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Security-First Credential Management
-      
+      </span>
     </span>
   </a>
   
@@ -1867,9 +1831,9 @@
           <li class="md-nav__item">
   <a href="#critical-security-principle" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Critical Security Principle
-      
+      </span>
     </span>
   </a>
   
@@ -1878,9 +1842,9 @@
           <li class="md-nav__item">
   <a href="#setting-up-service-specific-profiles" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Setting Up Service-Specific Profiles
-      
+      </span>
     </span>
   </a>
   
@@ -1889,9 +1853,9 @@
           <li class="md-nav__item">
   <a href="#complete-profile-configuration-example" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Complete Profile Configuration Example
-      
+      </span>
     </span>
   </a>
   
@@ -1900,9 +1864,9 @@
           <li class="md-nav__item">
   <a href="#iam-policy-examples" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         IAM Policy Examples
-      
+      </span>
     </span>
   </a>
   
@@ -1916,9 +1880,9 @@
         <li class="md-nav__item">
   <a href="#using-profiles-with-aws-cli" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Using Profiles with AWS CLI
-      
+      </span>
     </span>
   </a>
   
@@ -1928,9 +1892,9 @@
           <li class="md-nav__item">
   <a href="#override-default-profile" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Override Default Profile
-      
+      </span>
     </span>
   </a>
   
@@ -1939,9 +1903,9 @@
           <li class="md-nav__item">
   <a href="#set-default-profile-for-session" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Set Default Profile for Session
-      
+      </span>
     </span>
   </a>
   
@@ -1950,9 +1914,9 @@
           <li class="md-nav__item">
   <a href="#using-profiles-with-aws-sdks" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Using Profiles with AWS SDKs
-      
+      </span>
     </span>
   </a>
   
@@ -1966,9 +1930,9 @@
         <li class="md-nav__item">
   <a href="#credentials-file-security" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Credentials File Security
-      
+      </span>
     </span>
   </a>
   
@@ -1977,9 +1941,9 @@
         <li class="md-nav__item">
   <a href="#best-practices" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Best Practices
-      
+      </span>
     </span>
   </a>
   
@@ -1989,9 +1953,9 @@
           <li class="md-nav__item">
   <a href="#profile-isolation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Profile Isolation
-      
+      </span>
     </span>
   </a>
   
@@ -2000,9 +1964,9 @@
           <li class="md-nav__item">
   <a href="#credential-rotation" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Credential Rotation
-      
+      </span>
     </span>
   </a>
   
@@ -2011,9 +1975,9 @@
           <li class="md-nav__item">
   <a href="#least-privilege" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Least Privilege
-      
+      </span>
     </span>
   </a>
   
@@ -2022,9 +1986,9 @@
           <li class="md-nav__item">
   <a href="#monitoring" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Monitoring
-      
+      </span>
     </span>
   </a>
   
@@ -2033,9 +1997,9 @@
           <li class="md-nav__item">
   <a href="#temporary-credentials" class="md-nav__link">
     <span class="md-ellipsis">
-      
+      <span class="md-typeset">
         Temporary Credentials
-      
+      </span>
     </span>
   </a>
   
@@ -2058,9 +2022,9 @@
             <div class="md-content" data-md-component="content">
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
-
 
   
   
@@ -2358,6 +2322,8 @@ chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~
 
 
 
+
+
                 
               </article>
             </div>
@@ -2376,8 +2342,8 @@ chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~
   
   
     Made with
-    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
-      Material for MkDocs
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
     </a>
   
 </div>
@@ -2387,7 +2353,7 @@ chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
@@ -2395,10 +2361,15 @@ chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>~
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.instant","navigation.tracking","navigation.tabs","navigation.tabs.sticky","navigation.sections","toc.follow","search.suggest","search.highlight","search.share","content.code.copy"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      <script src="../../assets/javascripts/bundle.ef37db6d.min.js"></script>
+      
       
     
   </body>
