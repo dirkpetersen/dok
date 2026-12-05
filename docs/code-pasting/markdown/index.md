@@ -409,7 +409,8 @@ docs/*.md → Browsable documentation
 
 Use tools to create documentation sites:
 
-- **MkDocs** - This documentation uses MkDocs
+- **Zensical** - This documentation uses Zensical, the successor of Material for MkDocs
+- **MkDocs** - Python documentation site generator
 - **Sphinx** - Python documentation standard
 - **Hugo** - Static site generator
 

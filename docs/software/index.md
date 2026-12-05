@@ -88,7 +88,7 @@ Alphabetical dictionary of all software, tools, and platforms mentioned in this 
 **Matplotlib** - Python plotting and visualization library. Creates static, animated, and interactive visualizations for data analysis.
 - [View in documentation](../code-pasting/claude-code/tutorial.md)
 
-**Material** - Material Design theme for MkDocs. Beautiful, modern documentation theme with dark mode and responsive design.
+**Material** - Material Design theme for MkDocs. Beautiful, modern documentation theme with dark mode and responsive design. Ends on May 5, 2027; its successor is Zensical.
 - <a href="../search?q=Material" data-md-component="skip">Search documentation</a>
 
 **Micromamba** - Lightweight conda-compatible package manager. Faster and more lightweight alternative to Miniconda/Anaconda.
@@ -96,7 +96,7 @@ Alphabetical dictionary of all software, tools, and platforms mentioned in this 
 
 **MkDocs** - Python static site generator for documentation. Converts markdown files into fully-featured documentation websites.
 - [View in documentation](../code-pasting/markdown/index.md)
-- [Complete setup guide](../tutorials/mkdocs-material.md) - Create your own documentation site with MkDocs Material and Claude Code
+- [Complete setup guide](../tutorials/mkdocs-material.md) - Create your own documentation site with Zensical and Claude Code
 
 ## N
 
@@ -195,6 +195,9 @@ Alphabetical dictionary of all software, tools, and platforms mentioned in this 
 - <a href="../search?q=WSL" data-md-component="skip">Search documentation</a>
 
 ## Z
+
+**Zensical** - Static site generator from the team behind Material for MkDocs, and its successor. Reads an existing `mkdocs.yml`. This site is built with it.
+- [Complete setup guide](../tutorials/mkdocs-material.md) - Create your own documentation site with Zensical and Claude Code
 
 **Zsh** - Z Shell. Modern Unix shell with enhanced features over Bash. Default shell on modern macOS.
 - <a href="../search?q=Zsh" data-md-component="skip">Search documentation</a>

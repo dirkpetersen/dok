@@ -2,7 +2,7 @@
 
 Technical documentation and reference guides for working with Dirk Petersen's configurations and tools.
 
-This site is built with [mkdocs-material](https://squidfunk.github.io/mkdocs-material/) and deployed to GitHub Pages at [dirkpetersen.github.io/dok](https://dirkpetersen.github.io/dok).
+This site is built with [Zensical](https://zensical.org/) (the successor of Material for MkDocs) and deployed to GitHub Pages at [dirkpetersen.github.io/dok](https://dirkpetersen.github.io/dok).
 
 ## Purpose
 

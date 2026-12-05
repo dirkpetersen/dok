@@ -5,6 +5,8 @@ repo_name: dirkpetersen/dok
 
 theme:
   name: material
+  # classic keeps the Material for MkDocs look (orange header from osu-colors.css)
+  variant: classic
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
@@ -59,7 +61,7 @@ nav:
   - Tutorials:
       - '': tutorials/index.md
       - Claude Code Tutorial: code-pasting/claude-code/tutorial.md
-      - MkDocs Material Setup: tutorials/mkdocs-material.md
+      - Zensical Site Setup: tutorials/mkdocs-material.md
   - Software:
       - '': software/index.md
       - RStudio: software/rstudio.md

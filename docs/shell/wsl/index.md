@@ -326,7 +326,7 @@ The script runs six idempotent steps — safe to re-run at any time:
 1. **WSL 2** — installs if missing, prompts for reboot if needed
 2. **Windows Terminal** — installs via `winget` if missing
 3. **Ubuntu** — installs as the WSL distro with a default user `claude` (passwordless sudo)
-4. **dev-station** — runs [`dev-station-install.sh`](../../scripts/dev-station-install.sh) inside Ubuntu (shell setup, claude-wrapper, Node.js, AWS CLI)
+4. **dev-station** — runs [`dev-station-install.sh`](https://github.com/dirkpetersen/dok/blob/main/scripts/dev-station-install.sh) inside Ubuntu (shell setup, claude-wrapper, Node.js, AWS CLI)
 5. **Bun + kanna-code** — installs the [Bun](https://bun.sh) runtime and `kanna-code` globally
 6. **Launches kanna** — starts the kanna interactive session
 

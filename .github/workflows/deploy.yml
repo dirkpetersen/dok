@@ -18,12 +18,13 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Zensical is still beta: pin the version and update it on purpose
       - name: Install dependencies
         run: |
-          pip install mkdocs mkdocs-material
+          pip install zensical==0.1.5
 
       - name: Build documentation
-        run: mkdocs build
+        run: zensical build --clean --strict
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3

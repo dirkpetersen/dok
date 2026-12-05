@@ -1,12 +1,15 @@
-# MkDocs Material Documentation Setup
+# Zensical Documentation Site Setup
 
-Complete guide to creating your own personal documentation site using MkDocs Material, GitHub Pages, and Claude Code for automated management.
+Complete guide to creating your own personal documentation site using Zensical, GitHub Pages, and Claude Code for automated management.
+
+!!! note "Zensical and Material for MkDocs"
+    [Zensical](https://zensical.org/) is the successor of Material for MkDocs, made by the same team. Material for MkDocs reaches end of life on May 5, 2027. Zensical reads the same `mkdocs.yml` file and supports the same theme features and Markdown extensions, so existing MkDocs Material sites can move with almost no change. Set `variant: classic` under `theme:` to keep the Material look. Zensical is still in beta, so pin its version.
 
 ## Overview
 
 This guide walks you through creating a documentation site that:
 
-- Uses **MkDocs Material** theme for beautiful, modern documentation
+- Uses **Zensical** with the Material theme for beautiful, modern documentation
 - Automatically deploys to **GitHub Pages** via GitHub Actions
 - Is managed entirely by **Claude Code** using the GitHub CLI
 - Includes a local development server in a virtual environment
@@ -76,17 +79,17 @@ Create a README.md file that explains your intent to use Claude Code for managin
 cat > README.md << 'EOF'
 # Documentation
 
-Personal documentation site built with MkDocs Material and managed by Claude Code.
+Personal documentation site built with Zensical and managed by Claude Code.
 
 ## Purpose
 
 This documentation site will be maintained using Claude Code with the following features:
 
-- **MkDocs Material Theme**: Modern, responsive documentation theme
+- **Zensical**: Modern, responsive documentation site with the Material theme
 - **GitHub Pages**: Automatic deployment on every push to main
 - **Claude Code Management**: All site management done via Claude Code AI assistant
 - **GitHub CLI Integration**: Repository operations handled by `gh` command
-- **Local Development Server**: Testing via mkdocs serve in .venv virtual environment
+- **Local Development Server**: Testing via zensical serve in .venv virtual environment
 
 ## Workflow
 
@@ -94,7 +97,7 @@ This documentation site will be maintained using Claude Code with the following 
 2. Launch Claude Code in this directory
 3. Run `/init` to create CLAUDE.md and initialize project structure
 4. Claude Code will:
-   - Create mkdocs.yml configuration
+   - Create mkdocs.yml configuration for Zensical
    - Set up docs/ directory structure
    - Create GitHub Actions workflow for deployment
    - Start local development server in .venv
@@ -147,16 +150,16 @@ Once Claude Code is running, execute the `/init` command:
 The `/init` command will analyze your repository and README.md, then:
 
 1. **Create CLAUDE.md** - Guidance file for future Claude Code sessions
-2. **Generate mkdocs.yml** - MkDocs configuration with Material theme
+2. **Generate mkdocs.yml** - Zensical configuration with the Material theme (classic variant)
 3. **Create docs/ Structure** - Documentation directory with initial pages
 4. **Set up GitHub Actions** - Workflow for automatic deployment
 5. **Initialize Virtual Environment** - Python venv at .venv/
-6. **Install Dependencies** - mkdocs and mkdocs-material packages
+6. **Install Dependencies** - the zensical package
 7. **Start Development Server** - Local server at http://127.0.0.1:8000/
 
 ??? example "Example /init Output"
     ```
-    I'll analyze your repository and initialize the MkDocs Material documentation site.
+    I'll analyze your repository and initialize the Zensical documentation site.
 
     Creating project structure:
     ✓ Created CLAUDE.md
@@ -167,8 +170,7 @@ The `/init` command will analyze your repository and README.md, then:
 
     Setting up Python environment:
     ✓ Created virtual environment at .venv/
-    ✓ Installed mkdocs==1.6.1
-    ✓ Installed mkdocs-material==9.6.23
+    ✓ Installed zensical==0.1.5
 
     Starting development server:
     ✓ Server running at http://127.0.0.1:8000/
@@ -223,11 +225,11 @@ git commit -m "Add Python package managers documentation"
 # 3. Push to GitHub
 git push origin main
 
-# 4. Kill existing mkdocs server
-pkill -f "mkdocs serve"
+# 4. Kill existing Zensical server
+pkill -f "zensical serve"
 
 # 5. Restart server in virtual environment
-source .venv/bin/activate && mkdocs serve &
+source .venv/bin/activate && zensical serve &
 ```
 
 ## Project Structure
@@ -246,7 +248,7 @@ dok/
 ├── site/                       # Built site (gitignored)
 ├── .gitignore                  # Ignore .venv, site/, etc.
 ├── CLAUDE.md                   # Guidance for Claude Code
-├── mkdocs.yml                  # MkDocs configuration
+├── mkdocs.yml                  # Site configuration (read by Zensical)
 ├── README.md                   # Repository description
 └── LICENSE                     # License file (optional)
 ```
@@ -257,8 +259,8 @@ The deployment workflow (`.github/workflows/deploy.yml`) automatically:
 
 1. Triggers on every push to `main` branch
 2. Sets up Python 3.12
-3. Installs mkdocs and mkdocs-material
-4. Builds the documentation site
+3. Installs a pinned version of Zensical
+4. Builds the documentation site (`--strict` stops on broken links)
 5. Deploys to `gh-pages` branch
 6. Makes site available at: `https://YOUR_USERNAME.github.io/dok/`
 
@@ -284,12 +286,13 @@ The deployment workflow (`.github/workflows/deploy.yml`) automatically:
             with:
               python-version: '3.12'
 
+          # Zensical is still beta: pin the version and update it on purpose
           - name: Install dependencies
             run: |
-              pip install mkdocs mkdocs-material
+              pip install zensical==0.1.5
 
           - name: Build documentation
-            run: mkdocs build
+            run: zensical build --clean --strict
 
           - name: Deploy to GitHub Pages
             uses: peaceiris/actions-gh-pages@v3
@@ -334,13 +337,13 @@ After pushing to GitHub:
 
 ```bash
 # Start server manually (if needed)
-source .venv/bin/activate && mkdocs serve
+source .venv/bin/activate && zensical serve
 
 # Build site locally
-mkdocs build
+zensical build --clean --strict
 
 # Stop server
-pkill -f "mkdocs serve"
+pkill -f "zensical serve"
 ```
 
 ### Repository Management via Claude Code
@@ -363,7 +366,7 @@ Add a new section to the navigation for Cloud Platforms
 Update the theme to use a different color scheme
 ```
 
-## MkDocs Material Features
+## Theme Features
 
 Your documentation site includes these Material theme features:
 
@@ -433,13 +436,13 @@ Update the homepage to include:
 If the development server fails to start:
 
 ```
-The mkdocs server isn't working. Please diagnose and fix the issue.
+The Zensical server isn't working. Please diagnose and fix the issue.
 ```
 
 Claude Code will:
 1. Check if port 8000 is in use
 2. Verify virtual environment is set up correctly
-3. Check mkdocs installation
+3. Check the Zensical installation
 4. Restart the server on an alternative port if needed
 
 ### Deployment Failures
@@ -458,7 +461,7 @@ Claude Code will:
 
 ### Build Errors
 
-If `mkdocs build` reports errors:
+If `zensical build` reports errors:
 
 ```
 There are build errors in the documentation. Please review and fix them.
@@ -540,21 +543,19 @@ To use a custom domain (e.g., docs.example.com):
 
 ### Additional Plugins
 
-Ask Claude Code to add plugins:
+Zensical has search built in and does not run arbitrary MkDocs plugins. It has its own versions of many popular plugins. Check the [list of supported plugins](https://zensical.org/docs/compatibility/mkdocs/plugins/) before you add one.
 
 ```
-Add the mkdocs-awesome-pages-plugin for flexible navigation ordering
+Add last-updated dates to each page with git-revision-date-localized
 ```
 
-```
-Install mkdocs-mermaid2-plugin for diagram support
-```
+Common plugins that Zensical supports:
+- `blog` and `tags` - Blog posts and tag pages
+- `git-revision-date-localized` - Last updated timestamps
+- `awesome-nav` - Flexible page ordering
+- `minify` - Minify HTML/CSS/JS
 
-Common plugins:
-- `mkdocs-awesome-pages-plugin` - Flexible page ordering
-- `mkdocs-mermaid2-plugin` - Mermaid diagram rendering
-- `mkdocs-git-revision-date-localized-plugin` - Last updated timestamps
-- `mkdocs-minify-plugin` - Minify HTML/CSS/JS
+Mermaid diagrams need no plugin: use the `pymdownx.superfences` custom fence, as this site does.
 
 ### Multiple Repositories
 
@@ -587,7 +588,7 @@ This very documentation site you're reading was created using this exact process
 4. Launched Claude Code and ran `/init`
 5. Claude Code created:
    - CLAUDE.md with project guidance
-   - mkdocs.yml with Material theme configuration
+   - mkdocs.yml with Material theme configuration (built with Zensical since December 2026)
    - docs/ structure with shell, cloud, and code-pasting sections
    - GitHub Actions workflow for deployment
    - Virtual environment and local server

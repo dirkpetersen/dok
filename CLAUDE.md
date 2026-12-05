@@ -4,13 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a MkDocs-based documentation site that provides comprehensive guides for development environment setup, cloud platforms, and AI-assisted development workflows. The site is built with mkdocs-material (theme inspired by Oregon State University website) and automatically deployed to GitHub Pages at `https://dirkpetersen.github.io/dok`.
+This is a documentation site that provides comprehensive guides for development environment setup, cloud platforms, and AI-assisted development workflows. The site is built with [Zensical](https://zensical.org/), the successor of Material for MkDocs. Zensical reads `mkdocs.yml` directly. The theme uses the `classic` variant (the Material for MkDocs look) with Oregon State University colors from `docs/stylesheets/osu-colors.css`; the default `modern` variant breaks those colors (white header text on a light header). The site is automatically deployed to GitHub Pages at `https://dirkpetersen.github.io/dok`.
 
 ## Architecture
 
 ### Documentation Structure
 
-The repository follows a standard MkDocs structure with organized topic sections:
+The repository follows the standard MkDocs/Zensical structure with organized topic sections:
 
 - `docs/` - All markdown documentation files organized by topic
   - `shell/` - Shell configuration (basic, SSH, Git, WSL)
@@ -50,22 +50,19 @@ The scripts directory contains production-ready automation tools documented in t
 ### Local Development
 
 ```bash
-# Option 1: Install dependencies using system Python (simpler)
-pip install mkdocs mkdocs-material
-
-# Option 2: Use virtual environment (isolated)
+# Install Zensical in a virtual environment (Python 3.11 or newer)
 python -m venv .venv
 source .venv/bin/activate  # On Windows: .venv\Scripts\activate
-pip install mkdocs mkdocs-material
+pip install zensical==0.1.5   # same version as .github/workflows/deploy.yml
 
 # Serve documentation locally with live reload at http://localhost:8000
-mkdocs serve
+zensical serve
 
-# Build static site to site/ directory
-mkdocs build
+# Build static site to site/ directory; --strict stops on broken links (CI uses it)
+zensical build --clean --strict
 ```
 
-Note: Either approach works. The `.venv` directory is gitignored if you choose to use a virtual environment.
+Note: The `.venv` directory is gitignored. Zensical is in beta, so the version is pinned. Change it here and in the deploy workflow at the same time.
 
 ### Testing Scripts
 
@@ -90,14 +87,11 @@ Note: Either approach works. The `.venv` directory is gitignored if you choose t
 
 GitHub Actions automatically deploys to GitHub Pages on every push to main:
 1. Sets up Python 3.12
-2. Installs mkdocs and mkdocs-material
-3. Runs `mkdocs build`
+2. Installs the pinned Zensical version
+3. Runs `zensical build --clean --strict`
 4. Deploys `site/` directory to gh-pages branch using peaceiris/actions-gh-pages@v3
 
-Manual deployment (if needed):
-```bash
-mkdocs gh-deploy
-```
+Zensical has no `gh-deploy` command. To deploy, push to main.
 
 ### Automated Issue Resolution Workflow
 
@@ -154,7 +148,7 @@ This documentation follows a "Code Pasting" philosophy - writing clear, comprehe
 1. Create markdown file in appropriate `docs/` subdirectory
 2. Update navigation in `mkdocs.yml` under the `nav:` section — section index pages use an empty string key (`'': section/index.md`)
 3. Follow existing page structure with clear headers and code examples
-4. Use MkDocs markdown extensions configured in mkdocs.yml:
+4. Use the Markdown extensions configured in mkdocs.yml (Zensical supports all of them):
    - Admonitions for notes/warnings
    - Code highlighting with line numbers
    - Task lists
