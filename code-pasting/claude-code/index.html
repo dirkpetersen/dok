@@ -3476,7 +3476,7 @@
 <span class="c1"># Provides easy model switching and proper permission handling</span>
 
 <span class="nv">SCRIPT_NAME</span><span class="o">=</span><span class="s2">"claude-wrapper.sh"</span>
-<span class="nv">WRAPPER_VERSION</span><span class="o">=</span><span class="s2">"1.52"</span>
+<span class="nv">WRAPPER_VERSION</span><span class="o">=</span><span class="s2">"1.53"</span>
 <span class="nv">INSTALL_DIR</span><span class="o">=</span><span class="s2">"</span><span class="nv">$HOME</span><span class="s2">/bin"</span>
 <span class="nv">WRAPPER_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$INSTALL_DIR</span><span class="s2">/</span><span class="nv">$SCRIPT_NAME</span><span class="s2">"</span>
 <span class="nv">SYMLINK_PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$INSTALL_DIR</span><span class="s2">/claude"</span>
@@ -3853,7 +3853,7 @@ install_wrapper<span class="o">()</span><span class="w"> </span><span class="o">
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  claude sonnet-1m      # Alias for sonnet"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  claude opus           # Launch with Opus (most capable, 1M context)"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  claude opus-1m        # Alias for opus"</span>
-<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  claude fable          # Launch with Fable 5.1 (1M context)"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  claude fable          # Launch with Fable 5.2 (1M context)"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  claude -c opus        # Model name works anywhere in args"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  claude default opus   # Set persistent default model (haiku/sonnet/opus/fable/sonnet-1m/opus-1m)"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  claude default yolo   # Skip all permission prompts (WRAPPER_YOLO=1; runs with IS_SANDBOX=1)"</span>
@@ -3996,12 +3996,12 @@ _migrate_to_wrapper_env
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Haiku:  </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_HAIKU_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-haiku-5-5</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Sonnet: </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_SONNET_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-sonnet-5-5</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Opus:   </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_OPUS_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-opus-5-5</span><span class="si">}</span><span class="s2">"</span>
-<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Fable:  </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-fable-5-1</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Fable:  </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-fable-5-2</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Effective model the wrapper launches (Bedrock/Foundry/native — [1m] added):"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Sonnet: </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_SONNET_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-sonnet-5-5</span><span class="si">}</span><span class="s2">[1m]  (1M context; no [1m] on claude.ai logins)"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Opus:   </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_OPUS_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-opus-5-5</span><span class="si">}</span><span class="s2">[1m]  (1M context)"</span>
-<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Fable:  </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-fable-5-1</span><span class="si">}</span><span class="s2">[1m]  (1M context)"</span>
+<span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Fable:  </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-fable-5-2</span><span class="si">}</span><span class="s2">[1m]  (1M context)"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  (the legacy -1m aliases — sonnet-1m/opus-1m — resolve to the same models)"</span>
 <span class="w">  </span><span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
@@ -4028,7 +4028,7 @@ _migrate_to_wrapper_env
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Haiku:    </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_HAIKU_MODEL</span><span class="k">:-</span><span class="nv">claude</span><span class="p">-haiku-5-5</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Sonnet:   </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_SONNET_MODEL</span><span class="k">:-</span><span class="nv">claude</span><span class="p">-sonnet-5-5</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Opus:     </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_OPUS_MODEL</span><span class="k">:-</span><span class="nv">claude</span><span class="p">-opus-5-5</span><span class="si">}</span><span class="s2">"</span>
-<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Fable:    </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="k">:-</span><span class="nv">claude</span><span class="p">-fable-5-1</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"  Fable:    </span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="k">:-</span><span class="nv">claude</span><span class="p">-fable-5-2</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">""</span>
 <span class="w">  </span><span class="k">elif</span><span class="w"> </span><span class="o">[[</span><span class="w"> </span><span class="s2">"</span><span class="si">${</span><span class="nv">CLAUDE_CODE_USE_FOUNDRY</span><span class="k">:-</span><span class="nv">0</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s2">"1"</span><span class="w"> </span><span class="o">]]</span><span class="p">;</span><span class="w"> </span><span class="k">then</span>
 <span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"Foundry Configuration (CLAUDE_CODE_USE_FOUNDRY=1 set but incomplete):"</span>
@@ -4407,12 +4407,12 @@ _migrate_to_wrapper_env
 <span class="w">  </span><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_SONNET_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_SONNET_MODEL</span><span class="k">:-</span><span class="nv">claude</span><span class="p">-sonnet-5-5</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">  </span><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_HAIKU_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_HAIKU_MODEL</span><span class="k">:-</span><span class="nv">claude</span><span class="p">-haiku-5-5</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">  </span><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_OPUS_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_OPUS_MODEL</span><span class="k">:-</span><span class="nv">claude</span><span class="p">-opus-5-5</span><span class="si">}</span><span class="s2">"</span>
-<span class="w">  </span><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="k">:-</span><span class="nv">claude</span><span class="p">-fable-5-1</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="k">:-</span><span class="nv">claude</span><span class="p">-fable-5-2</span><span class="si">}</span><span class="s2">"</span>
 <span class="k">else</span>
 <span class="w">  </span><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_HAIKU_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_HAIKU_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-haiku-5-5</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">  </span><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_SONNET_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_SONNET_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-sonnet-5-5</span><span class="si">}</span><span class="s2">"</span>
 <span class="w">  </span><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_OPUS_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_OPUS_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-opus-5-5</span><span class="si">}</span><span class="s2">"</span>
-<span class="w">  </span><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-fable-5-1</span><span class="si">}</span><span class="s2">"</span>
+<span class="w">  </span><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="k">:-</span><span class="nv">global</span><span class="p">.anthropic.claude-fable-5-2</span><span class="si">}</span><span class="s2">"</span>
 <span class="k">fi</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_SMALL_FAST_MODEL</span><span class="o">=</span><span class="s2">"</span><span class="si">${</span><span class="nv">ANTHROPIC_DEFAULT_HAIKU_MODEL</span><span class="si">}</span><span class="s2">"</span>
 
@@ -4799,7 +4799,7 @@ Save these settings to ~/.azure/clauderc for future sessions? (Y/n):
 </tr>
 <tr>
 <td>fable</td>
-<td><code>claude-fable-5-1</code></td>
+<td><code>claude-fable-5-2</code></td>
 </tr>
 </tbody>
 </table>
@@ -4807,7 +4807,7 @@ Save these settings to ~/.azure/clauderc for future sessions? (Y/n):
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">1</span>
 <span class="normal">2</span>
 <span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_OPUS_MODEL</span><span class="o">=</span><span class="s2">"claude-opus-5-5"</span>
-<span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="o">=</span><span class="s2">"claude-fable-5-1"</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_FABLE_MODEL</span><span class="o">=</span><span class="s2">"claude-fable-5-2"</span>
 <span class="nb">export</span><span class="w"> </span><span class="nv">ANTHROPIC_DEFAULT_SONNET_MODEL</span><span class="o">=</span><span class="s2">"claude-sonnet-5-5"</span>
 </code></pre></div></td></tr></table></div>
 <div class="admonition warning">
@@ -4891,7 +4891,7 @@ Log in to claude.ai again? (Y/n/never):
 <span class="c"># $env:AWS_PROFILE                           = "bedrock"</span>
 <span class="c"># $env:ANTHROPIC_SMALL_FAST_MODEL_AWS_REGION = $env:AWS_REGION</span>
 <span class="c"># $env:ANTHROPIC_DEFAULT_OPUS_MODEL          = "global.anthropic.claude-opus-5-5"</span>
-<span class="c"># $env:ANTHROPIC_DEFAULT_FABLE_MODEL         = "global.anthropic.claude-fable-5-1"</span>
+<span class="c"># $env:ANTHROPIC_DEFAULT_FABLE_MODEL         = "global.anthropic.claude-fable-5-2"</span>
 <span class="c"># $env:ANTHROPIC_DEFAULT_SONNET_MODEL        = "global.anthropic.claude-sonnet-5-5"</span>
 
 <span class="c"># ── Option B: Azure AI Foundry ────────────────────────────────</span>
@@ -4900,7 +4900,7 @@ Log in to claude.ai again? (Y/n/never):
 <span class="nv">$env:ANTHROPIC_FOUNDRY_BASE_URL</span>     <span class="p">=</span> <span class="s2">"https://xxxxxxxxxxxx.azure-api.net/anthropic"</span>
 <span class="nv">$env:ANTHROPIC_FOUNDRY_API_KEY</span>      <span class="p">=</span> <span class="s2">"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span>
 <span class="nv">$env:ANTHROPIC_DEFAULT_OPUS_MODEL</span>   <span class="p">=</span> <span class="s2">"claude-opus-5-5"</span>
-<span class="nv">$env:ANTHROPIC_DEFAULT_FABLE_MODEL</span>  <span class="p">=</span> <span class="s2">"claude-fable-5-1"</span>
+<span class="nv">$env:ANTHROPIC_DEFAULT_FABLE_MODEL</span>  <span class="p">=</span> <span class="s2">"claude-fable-5-2"</span>
 <span class="nv">$env:ANTHROPIC_DEFAULT_SONNET_MODEL</span> <span class="p">=</span> <span class="s2">"claude-sonnet-5-5"</span>
 </code></pre></div></td></tr></table></div>
 <p><strong>AWS Bedrock notes</strong>: credentials must also be present in <code>~\.aws\credentials</code> under a <code>[bedrock]</code> profile (see step 1). The PowerShell variables handle region and model selection; the credentials file handles authentication.</p>
@@ -5114,7 +5114,7 @@ Environment variables set by wrapper:
   ANTHROPIC_DEFAULT_HAIKU_MODEL=global.anthropic.claude-haiku-5-5
   ANTHROPIC_DEFAULT_SONNET_MODEL=global.anthropic.claude-sonnet-5-5[1m]
   ANTHROPIC_DEFAULT_OPUS_MODEL=global.anthropic.claude-opus-5-5[1m]
-  ANTHROPIC_DEFAULT_FABLE_MODEL=global.anthropic.claude-fable-5-1[1m]
+  ANTHROPIC_DEFAULT_FABLE_MODEL=global.anthropic.claude-fable-5-2[1m]
   ANTHROPIC_SMALL_FAST_MODEL=global.anthropic.claude-haiku-5-5
   CLAUDE_CODE_USE_BEDROCK=1
   AWS_DEFAULT_REGION=us-west-2
