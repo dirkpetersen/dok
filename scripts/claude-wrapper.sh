@@ -4,7 +4,7 @@
 # Provides easy model switching and proper permission handling
 
 SCRIPT_NAME="claude-wrapper.sh"
-WRAPPER_VERSION="1.53"
+WRAPPER_VERSION="1.54"
 INSTALL_DIR="$HOME/bin"
 WRAPPER_PATH="$INSTALL_DIR/$SCRIPT_NAME"
 SYMLINK_PATH="$INSTALL_DIR/claude"
@@ -376,7 +376,7 @@ install_wrapper() {
   echo ""
   echo "You can now run the claude wrapper from anywhere:"
   echo ""
-  echo "  claude                # Launch with default model (haiku unless changed)"
+  echo "  claude                # Launch with default model (sonnet unless changed)"
   echo "  claude sonnet         # Launch with Sonnet (balanced, 1M context)"
   echo "  claude sonnet-1m      # Alias for sonnet"
   echo "  claude opus           # Launch with Opus (most capable, 1M context)"
@@ -534,7 +534,7 @@ if [[ "$1" == "--models" ]]; then
   echo "  (the legacy -1m aliases — sonnet-1m/opus-1m — resolve to the same models)"
   echo ""
   echo "Persistent default (set with 'claude default <model>'):"
-  echo "  ${WRAPPER_DEFAULT_MODEL:-haiku}"
+  echo "  ${WRAPPER_DEFAULT_MODEL:-sonnet}"
   echo ""
 
   # Show native login status
@@ -598,7 +598,7 @@ if [[ "$1" == "default" ]]; then
   _valid_models="haiku sonnet opus fable sonnet-1m opus-1m"
   _chosen="${2:-}"
   if [[ -z "$_chosen" ]]; then
-    echo -e "${YELLOW}Current default model: ${WRAPPER_DEFAULT_MODEL:-haiku}${NC}" >&2
+    echo -e "${YELLOW}Current default model: ${WRAPPER_DEFAULT_MODEL:-sonnet}${NC}" >&2
     echo -e "${YELLOW}Yolo mode (skip permissions): ${WRAPPER_YOLO:-0}${NC}" >&2
     echo -e "${YELLOW}claude.ai re-login prompt: ${WRAPPER_CLAUDEAI_PROMPT:-1}${NC}" >&2
     echo "" >&2
@@ -959,8 +959,8 @@ if [[ "${USING_LOCAL:-0}" != "1" ]] && { [[ -z "$ANTHROPIC_BASE_URL" ]] || [[ "$
   [[ "$ANTHROPIC_DEFAULT_FABLE_MODEL"  != *'[1m]' ]] && export ANTHROPIC_DEFAULT_FABLE_MODEL="${ANTHROPIC_DEFAULT_FABLE_MODEL}[1m]"
 fi
 
-# Default model — haiku unless overridden by 'claude default <model>'
-model_name="${WRAPPER_DEFAULT_MODEL:-haiku}"
+# Default model — sonnet unless overridden by 'claude default <model>'
+model_name="${WRAPPER_DEFAULT_MODEL:-sonnet}"
 case "$model_name" in
   # The legacy -1m aliases resolve to the same models.
   fable)     mymodel="${ANTHROPIC_DEFAULT_FABLE_MODEL}" ;;
@@ -968,7 +968,8 @@ case "$model_name" in
   opus)      mymodel="${ANTHROPIC_DEFAULT_OPUS_MODEL}" ;;
   sonnet-1m) mymodel="${ANTHROPIC_DEFAULT_SONNET_MODEL}" ;;
   sonnet)    mymodel="${ANTHROPIC_DEFAULT_SONNET_MODEL}" ;;
-  *)         mymodel="${ANTHROPIC_DEFAULT_HAIKU_MODEL}" ; model_name="haiku" ;;
+  haiku)     mymodel="${ANTHROPIC_DEFAULT_HAIKU_MODEL}" ;;
+  *)         mymodel="${ANTHROPIC_DEFAULT_SONNET_MODEL}" ; model_name="sonnet" ;;
 esac
 
 # Scan all arguments for model selection (allows e.g. "claude -c opus").

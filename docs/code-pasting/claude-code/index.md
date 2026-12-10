@@ -77,7 +77,7 @@ mkdir -p ~/test-project
 cd ~/test-project
 git init
 
-# Launch Claude Code with default Haiku model
+# Launch Claude Code with the default Sonnet model
 claude
 ```
 
@@ -380,26 +380,12 @@ Notes:
 
 ## Usage
 
-### Default (Haiku - Fast)
+### Default (Sonnet - Balanced)
 
-Run Claude Code with the default fast Haiku model for quick fixes and simple tasks:
+Run Claude Code with the default Sonnet model for most development work. Use `claude default <model>` to change the default:
 
 ```bash
 claude /path/to/project
-```
-
-**Best for:**
-- Quick bug fixes
-- Simple code generation
-- Refactoring small sections
-- Cost-conscious tasks
-
-### Sonnet (Balanced)
-
-Run with the balanced Sonnet model for most development work:
-
-```bash
-claude sonnet /path/to/project
 ```
 
 **Best for:**
@@ -407,6 +393,20 @@ claude sonnet /path/to/project
 - Detailed code analysis
 - Medium-complexity problems
 - Good balance of speed and capability
+
+### Haiku (Fast)
+
+Run with the fast Haiku model for quick fixes and simple tasks:
+
+```bash
+claude haiku /path/to/project
+```
+
+**Best for:**
+- Quick bug fixes
+- Simple code generation
+- Refactoring small sections
+- Cost-conscious tasks
 
 ### Opus (Most Capable)
 
