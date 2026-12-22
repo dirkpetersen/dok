@@ -169,16 +169,16 @@ When `CLAUDE_CODE_USE_FOUNDRY=1` is active, model defaults switch to plain Anthr
 | Alias  | Default model       |
 |--------|---------------------|
 | haiku  | `claude-haiku-5-5`  |
-| sonnet | `claude-sonnet-5-5` |
-| opus   | `claude-opus-5-5`   |
+| sonnet | `claude-sonnet-5-6` |
+| opus   | `claude-opus-5-6`   |
 | fable  | `claude-fable-5-2`  |
 
 You can override any of these by adding them to `~/.azure/clauderc`:
 
 ```bash
-export ANTHROPIC_DEFAULT_OPUS_MODEL="claude-opus-5-5"
+export ANTHROPIC_DEFAULT_OPUS_MODEL="claude-opus-5-6"
 export ANTHROPIC_DEFAULT_FABLE_MODEL="claude-fable-5-2"
-export ANTHROPIC_DEFAULT_SONNET_MODEL="claude-sonnet-5-5"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="claude-sonnet-5-6"
 ```
 
 !!! warning "Both Foundry variables must be set"
@@ -258,18 +258,18 @@ The recommended approach is to keep both backend configurations in your profile 
 # $env:AWS_REGION                            = "us-west-2"
 # $env:AWS_PROFILE                           = "bedrock"
 # $env:ANTHROPIC_SMALL_FAST_MODEL_AWS_REGION = $env:AWS_REGION
-# $env:ANTHROPIC_DEFAULT_OPUS_MODEL          = "global.anthropic.claude-opus-5-5"
+# $env:ANTHROPIC_DEFAULT_OPUS_MODEL          = "global.anthropic.claude-opus-5-6"
 # $env:ANTHROPIC_DEFAULT_FABLE_MODEL         = "global.anthropic.claude-fable-5-2"
-# $env:ANTHROPIC_DEFAULT_SONNET_MODEL        = "global.anthropic.claude-sonnet-5-5"
+# $env:ANTHROPIC_DEFAULT_SONNET_MODEL        = "global.anthropic.claude-sonnet-5-6"
 
 # ── Option B: Azure AI Foundry ────────────────────────────────
 $env:CLAUDE_CODE_USE_FOUNDRY        = 1
 $env:CLAUDE_CODE_USE_BEDROCK        = 0
 $env:ANTHROPIC_FOUNDRY_BASE_URL     = "https://xxxxxxxxxxxx.azure-api.net/anthropic"
 $env:ANTHROPIC_FOUNDRY_API_KEY      = "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
-$env:ANTHROPIC_DEFAULT_OPUS_MODEL   = "claude-opus-5-5"
+$env:ANTHROPIC_DEFAULT_OPUS_MODEL   = "claude-opus-5-6"
 $env:ANTHROPIC_DEFAULT_FABLE_MODEL  = "claude-fable-5-2"
-$env:ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-5-5"
+$env:ANTHROPIC_DEFAULT_SONNET_MODEL = "claude-sonnet-5-6"
 ```
 
 **AWS Bedrock notes**: credentials must also be present in `~\.aws\credentials` under a `[bedrock]` profile (see step 1). The PowerShell variables handle region and model selection; the credentials file handles authentication.
@@ -438,17 +438,17 @@ The flag can appear anywhere in the argument list. It prints a summary to stderr
 === claude-wrapper debug ===
 
 Environment variables set by wrapper:
-  ANTHROPIC_MODEL=global.anthropic.claude-sonnet-5-5[1m]
+  ANTHROPIC_MODEL=global.anthropic.claude-sonnet-5-6[1m]
   ANTHROPIC_DEFAULT_HAIKU_MODEL=global.anthropic.claude-haiku-5-5
-  ANTHROPIC_DEFAULT_SONNET_MODEL=global.anthropic.claude-sonnet-5-5[1m]
-  ANTHROPIC_DEFAULT_OPUS_MODEL=global.anthropic.claude-opus-5-5[1m]
+  ANTHROPIC_DEFAULT_SONNET_MODEL=global.anthropic.claude-sonnet-5-6[1m]
+  ANTHROPIC_DEFAULT_OPUS_MODEL=global.anthropic.claude-opus-5-6[1m]
   ANTHROPIC_DEFAULT_FABLE_MODEL=global.anthropic.claude-fable-5-2[1m]
   ANTHROPIC_SMALL_FAST_MODEL=global.anthropic.claude-haiku-5-5
   CLAUDE_CODE_USE_BEDROCK=1
   AWS_DEFAULT_REGION=us-west-2
   AWS_PROFILE=bedrock
 
-Command: /home/user/.local/bin/claude --model global.anthropic.claude-sonnet-5-5[1m] --allowedTools <list> --disallowedTools <list>
+Command: /home/user/.local/bin/claude --model global.anthropic.claude-sonnet-5-6[1m] --allowedTools <list> --disallowedTools <list>
 
 Execute Claude Code now? (y/n):
 ```
